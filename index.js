@@ -19,6 +19,9 @@ function ContentReplacePlugin(options) {
 
 function isRuleMatched(file, rule) {
   if (isString(rule)) {
+    if (rule.startsWith('.')) {
+      return extname(file) === rule
+    }
     return minimatch(file, rule)
   }
   return false
